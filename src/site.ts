@@ -53,7 +53,7 @@ export const site = {
     { group: 'Databases', items: ['MySQL', 'PostgreSQL'] },
     { group: 'Shipping', items: ['AWS', 'EAS', 'GitHub', 'GitLab', 'Jenkins'] },
   ],
-  email: 'hello@karunagaran.com', // leave empty to hide the email link
+  email: 'contact@karunagaran.com', // leave empty to hide the email link
   // Shown as icons under the intro, in this order (after email).
   links: [
     { label: 'Upwork', icon: 'upwork', href: 'https://www.upwork.com/freelancers/~016aef5a26f06d2ddf' },
