@@ -4,13 +4,13 @@ export type IconName = 'upwork' | 'fiverr' | 'linkedin' | 'github' | 'apple' | '
 export const site = {
   name: 'Karunagaran',
   // Your title, shown under the name and in the browser tab. Leave empty to hide.
-  role: 'AI engineer',
+  role: 'High-Agency Builder',
   // One plain sentence: what you do and for whom.
-  intro: 'I build and overhaul web and mobile apps, and automate the work around them, with AI agents as part of the everyday workflow.',
+  intro: 'I take web and mobile apps from a rough idea to production, including the back end and the release pipeline, and automate the work around them with AI agents.',
   location: 'Chennai, India', // leave empty to hide
   // How search engines and AI assistants should describe you, in the third person. Not shown on
   // the page; it goes into the structured data (JSON-LD) on the home page.
-  summary: 'Karunagaran is a software engineer in Chennai, India, who builds and overhauls web and mobile apps end to end, sets up internal software factories for companies, and automates everyday work with AI agents. Works with clients worldwide.',
+  summary: 'Karunagaran is a software engineer in Chennai, India, who takes web and mobile apps from a rough idea to production, including the back end and the build and release pipeline, overhauls existing apps, sets up internal software factories for companies, and automates everyday work with AI agents. Works with clients worldwide.',
   // The broad areas you work in, for the same structured data.
   expertise: [
     'Web development',
@@ -40,9 +40,10 @@ export const site = {
   ],
   // About me: one string per paragraph.
   about: [
-    "I've been building software for a living since February 2019. Most of that time has gone into apps: hybrid ones with Ionic and Cordova, React Native, native Android, and the web side in React and Next.js.",
-    'Today I work with Claude every day. It is part of how I plan, write and ship code, and more of my work is now about putting it to use for others: building internal software factories, automating everyday work, overhauling older apps, and getting codebases ready for AI agents.',
-    'I write the back end too when a project needs it, usually PHP or Python APIs on top of MySQL or Postgres. Setting up the repo and the build pipeline is part of the job for me, not somebody else\'s problem.',
+    "I've been building web and mobile apps for a living since February 2019: hybrid ones with Ionic and Cordova, React Native, native Android, and the web side in React and Next.js. I like to take a project from the first rough idea all the way to production, and to look after it as if it were my own.",
+    'That means more than a first version. I write the back end the app depends on, usually PHP or Python APIs on top of MySQL or Postgres, and set up the build pipeline that carries every change safely to production. Existing apps get the same care as new ones.',
+    'When something stands in the way, such as technical debt, a spec that is still taking shape or a tight deadline, I look for a practical way forward: a quick prototype to settle the open question, a sensible workaround where one is needed, and progress you can measure every week.',
+    'Claude is part of how I plan, write and ship code every day, and more of my work now puts it to use for others: building internal software factories, automating everyday work and getting codebases ready for AI agents.',
   ],
   // What I work with, grouped and in the order shown.
   stack: [
