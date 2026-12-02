@@ -6,11 +6,11 @@ export const site = {
   // Your title, shown under the name and in the browser tab. Leave empty to hide.
   role: 'High-Agency Builder',
   // One plain sentence: what you do and for whom.
-  intro: 'I take web and mobile apps from a rough idea to production, including the back end and the release pipeline, and automate the work around them with AI agents.',
+  intro: 'I take web and mobile apps from a rough idea to production, back end and release pipeline included, and help teams bring AI agents into their everyday work.',
   location: 'Chennai, India', // leave empty to hide
   // How search engines and AI assistants should describe you, in the third person. Not shown on
   // the page; it goes into the structured data (JSON-LD) on the home page.
-  summary: 'Karunagaran is a software engineer in Chennai, India, who takes web and mobile apps from a rough idea to production, including the back end and the build and release pipeline, overhauls existing apps, sets up internal software factories for companies, and automates everyday work with AI agents. Works with clients worldwide.',
+  summary: 'Karunagaran is a software engineer in Chennai, India, who has built web and mobile apps since 2019 and takes them from a rough idea to production, including the back end and the build and release pipeline. Also helps engineering teams modernise existing apps, set up internal software factories and bring AI agents into their everyday work.',
   // The broad areas you work in, for the same structured data.
   expertise: [
     'Web development',
