@@ -6,7 +6,7 @@ export const site = {
   // Your title, shown under the name and in the browser tab. Leave empty to hide.
   role: 'High-Agency Builder',
   // One plain sentence: what you do and for whom.
-  intro: 'I take web and mobile apps from a rough idea to production, back end and release pipeline included, and help teams bring AI agents into their everyday work.',
+  intro: 'I ship web and mobile apps end to end: the app, the back end and the pipeline that releases it. Seven years in, with apps live on the App Store and Google Play.',
   location: 'Chennai, India', // leave empty to hide
   // How search engines and AI assistants should describe you, in the third person. Not shown on
   // the page; it goes into the structured data (JSON-LD) on the home page.
