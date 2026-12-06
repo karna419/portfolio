@@ -56,7 +56,7 @@ export const site = {
   ],
   // About me: one string per paragraph.
   about: [
-    "I've been building web and mobile apps for a living since February 2019: hybrid ones with Ionic and Cordova, React Native, native Android, and the web side in React and Next.js. I like to take a project from the first rough idea all the way to production, and to look after it as if it were my own.",
+    "I've been building web and mobile apps for a living since February 2019: hybrid ones with Ionic and Cordova, React Native, native Android, and the web side in React and Next.js. I like to take a project from the first rough idea all the way to production, and to look after it as if it were my own. Right now I'm building an intelligence platform for general contractors at a company in New York.",
     'That means more than a first version. I write the back end the app depends on, usually PHP or Python APIs on top of MySQL or Postgres, and set up the build pipeline that carries every change safely to production. Existing apps get the same care as new ones.',
     'When something stands in the way, such as technical debt, a spec that is still taking shape or a tight deadline, I look for a practical way forward: a quick prototype to settle the open question, a sensible workaround where one is needed, and progress you can measure every week.',
     'Claude is part of how I plan, write and ship code every day, and more of my work now puts it to use for others: building internal software factories, automating everyday work and getting codebases ready for AI agents.',
