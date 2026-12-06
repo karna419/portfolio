@@ -286,9 +286,11 @@
 .dark .tabs .lens { background: rgb(255 255 255 / 0.16); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 4px 12px -4px rgb(0 0 0 / 0.5); }
 @media (max-width: 639px) {
   .tabs { position: fixed; bottom: max(0.75rem, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; height: 3.25rem; padding: 0.3rem; }
-  .tabs a { height: 2.65rem; padding-inline: 1.25rem; font-size: 1rem; }
+  /* Four tabs have to fit across a phone, so the padding shrinks with the screen. */
+  .tabs a { height: 2.65rem; padding-inline: clamp(0.5rem, 2.8vw, 1.25rem); font-size: 0.94rem; }
   .tabs .lens { top: 0.3rem; height: 2.65rem; }
 }
+@media (max-width: 359px) { .tabs a { font-size: 0.875rem; } }
 
 /* ---- Experience timeline -------------------------------------------------------------
    Each job is a pane. Beside it sits a dot, level with the job's logo, and a line runs from
