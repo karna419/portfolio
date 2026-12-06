@@ -290,6 +290,32 @@
   .tabs .lens { top: 0.3rem; height: 2.65rem; }
 }
 
+/* ---- Experience timeline -------------------------------------------------------------
+   Each job is a pane. Beside it sits a dot, level with the job's logo, and a line runs from
+   each dot down to the next. The positions are worked out from the pane's padding and logo
+   size, so keep these in step with the classes in index.astro (p-6 sm:p-8, size-12 sm:size-14). */
+.timeline { --gap: 1.25rem; --pad: 1.5rem; --logo: 3rem; --dot: 0.75rem; --x: 0.375rem; --rail: 1.5rem; display: grid; gap: var(--gap); }
+@media (min-width: 640px) { .timeline { --pad: 2rem; --logo: 3.5rem; --dot: 0.875rem; --x: 1rem; --rail: 2.75rem; } }
+.timeline > li { position: relative; padding-left: var(--rail); }
+.timeline > li::before, .timeline > li::after { content: ''; position: absolute; pointer-events: none; }
+.timeline > li::after {
+  top: calc(var(--pad) + var(--logo) / 2 - var(--dot) / 2);
+  left: calc(var(--x) - var(--dot) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 999px;
+  background: var(--color-tint);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-tint) 22%, transparent);
+}
+.timeline > li:not(:last-child)::before {
+  top: calc(var(--pad) + var(--logo) / 2);
+  bottom: calc(-1 * (var(--gap) + var(--pad) + var(--logo) / 2));
+  left: calc(var(--x) - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-tint) 35%, transparent);
+}
+
 /* ---- Booking picker ------------------------------------------------------------------
    The day and time chips are small panes of clear glass on the smoked contact pane. The script
    in Booker.astro creates them, so they are styled here and not in that component. */

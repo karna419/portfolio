@@ -1,6 +1,22 @@
 // Everything personal lives here. Edit this file first.
 export type IconName = 'upwork' | 'fiverr' | 'linkedin' | 'github' | 'apple' | 'googleplay' | 'mail' | 'pin';
 
+// One place I've worked, for the Experience timeline.
+export type Job = {
+  years: string;
+  company: string;
+  href?: string; // the company's website
+  logo?: string; // square image in /public
+  // Freelance platforms, by their label in `links`: their icons stand in for a logo and their
+  // names link to my profiles.
+  platforms?: string[];
+  role: string;
+  where?: string;
+  text: string;
+  problems?: string[];
+  apps?: string[];
+};
+
 export const site = {
   name: 'Karunagaran',
   // Your title, shown under the name and in the browser tab. Leave empty to hide.
@@ -54,6 +70,43 @@ export const site = {
     { group: 'Databases', items: ['MySQL', 'PostgreSQL'] },
     { group: 'Shipping', items: ['AWS', 'EAS', 'GitHub', 'GitLab', 'Jenkins'] },
   ],
+  // Where I've worked, newest first. An app named like a project under Selected work links to it.
+  // Leave the list empty to hide the section.
+  experience: [
+    {
+      years: '2021 – Present',
+      company: 'Axploit LLC',
+      href: 'https://axploit.io/',
+      logo: '/experience/axploit.png',
+      role: 'Full-Stack & Mobile Engineer',
+      where: 'Remote',
+      text: "I build and ship the company's own app, examinatr, and the apps it delivers for clients in Europe and the US, from design through App Store and Play Store release and production support.",
+      problems: [
+        'Upgraded Expo from SDK 48 to 55, including React 19 and the New Architecture, without a rewrite.',
+        'Wrote a native module in Swift and Kotlin that watermarks video on the phone before upload.',
+        'Fixed data leaking between requests on the Next.js site.',
+        "Fixed over-the-air updates that weren't reaching installed apps.",
+        'Made slow apps fast and usable offline by showing cached data first and making fewer API calls.',
+      ],
+      apps: ['examinatr', 'SNOWMANIA', 'haushaut Visualizer'],
+    },
+    {
+      years: '2020 – 2021',
+      company: 'Fiverr & Upwork',
+      platforms: ['Fiverr', 'Upwork'],
+      role: 'Freelance Full-Stack Developer',
+      text: 'I built web, mobile and backend projects directly for clients, often taking over existing codebases, using React, Next.js and Node.js on AWS.',
+    },
+    {
+      years: '2019 – 2020',
+      company: 'Pheonix Solutions',
+      href: 'https://pheonixsolutions.com/',
+      logo: '/experience/pheonix-solutions.png',
+      role: 'Mobile App Developer',
+      text: 'I built an Android app for supermarket store management, its Node.js services, and the admin tool the content team used daily.',
+      problems: ['Built location-based news using MongoDB geospatial queries.'],
+    },
+  ] satisfies Job[],
   email: 'contact@karunagaran.com', // leave empty to hide the email link
   // Shown as icons under the intro, in this order (after email).
   links: [

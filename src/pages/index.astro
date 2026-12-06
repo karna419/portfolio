@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../site';
+import { site, type Job } from '../site';
 import { getWork } from '../lib';
 import Icon from '../components/Icon.astro';
 import Flag from '../components/Flag.astro';
@@ -12,6 +12,11 @@ import { reviews, ratings } from '../data/reviews';
 
 const work = await getWork();
 const hire = site.links.filter((l) => site.hire.includes(l.label));
+const jobs: Job[] = site.experience;
+// An app named in the timeline links to its write-up when there is one.
+const workByTitle = new Map(work.map((w) => [w.data.title.toLowerCase(), w]));
+// Brand colours for the freelance platforms' icons, which stand in for a company logo.
+const platformColor: Record<string, string> = { Fiverr: '#1dbf73', Upwork: '#14a800' };
 // Off unless switched on in site.ts. While its data is made up, it is for the dev server only.
 const showActivity = site.showActivity && (!activity.demo || import.meta.env.DEV);
 
@@ -243,6 +248,89 @@ const jsonLd = {
       </dl>
     </div>
   </section>
+
+  {jobs.length > 0 && (
+    <section id="experience" class="mx-auto max-w-6xl px-5 sm:px-8 py-12 scroll-mt-20">
+      <h2 class="text-3xl sm:text-4xl font-bold">Experience</h2>
+
+      <ol class="timeline mt-6">
+        {jobs.map((job) => {
+          const platforms = (job.platforms ?? []).flatMap((label) => site.links.filter((l) => l.label === label));
+          return (
+            <li>
+              <article class="glass pane p-6 sm:p-8">
+                <header class="flex items-start gap-4 sm:gap-5">
+                  <span class="grid place-items-center size-12 sm:size-14 shrink-0 overflow-hidden rounded-[23%] bg-white shadow-[0_8px_18px_-8px_rgb(10_16_40/0.5)]" aria-hidden="true">
+                    {job.logo ? (
+                      <img src={job.logo} alt="" width="56" height="56" loading="lazy" class="size-full" />
+                    ) : platforms.length > 0 ? (
+                      <span class="flex items-center gap-1">
+                        {platforms.map((l) => <span style={`color: ${platformColor[l.label] ?? 'currentColor'}`}><Icon name={l.icon} class="size-4 sm:size-[1.15rem]" /></span>)}
+                      </span>
+                    ) : (
+                      <span class="font-display text-xl font-bold text-night">{job.company.charAt(0)}</span>
+                    )}
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                      <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-tight">
+                        {platforms.length > 0 ? (
+                          platforms.map((l, i) => <>{i > 0 && ' & '}<a class="hover:text-tint transition-colors" href={l.href}>{l.label}</a></>)
+                        ) : job.href ? (
+                          <a class="hover:text-tint transition-colors" href={job.href}>{job.company}</a>
+                        ) : (
+                          job.company
+                        )}
+                      </h3>
+                      <p class="text-sm text-muted tabular-nums whitespace-nowrap">{job.years}</p>
+                    </div>
+                    <p class="mt-0.5 text-muted">{job.role}{job.where && ` · ${job.where}`}</p>
+                  </div>
+                </header>
+
+                <p class="mt-5 leading-relaxed max-w-[70ch]">{job.text}</p>
+
+                {job.problems && job.problems.length > 0 && (
+                  <>
+                    <h4 class="mt-6 text-sm font-semibold text-tint-deep">{job.problems.length === 1 ? 'Hard problem solved' : 'Hard problems solved'}</h4>
+                    <ul class="mt-2.5 space-y-2 text-muted leading-relaxed">
+                      {job.problems.map((p) => (
+                        <li class="flex gap-3">
+                          <span class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-tint" aria-hidden="true"></span>
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+
+                {job.apps && job.apps.length > 0 && (
+                  <ul class="mt-6 flex flex-wrap gap-2" aria-label="Apps">
+                    {job.apps.map((name) => {
+                      const w = workByTitle.get(name.toLowerCase());
+                      const pill = 'capsule inline-flex items-center gap-2 h-9 border border-rule text-sm font-medium';
+                      return (
+                        <li>
+                          {w ? (
+                            <a href={`/work/${w.id}/`} class={`${pill} row pl-1.5 pr-3.5`}>
+                              {w.data.icon && <img src={w.data.icon} alt="" width="24" height="24" loading="lazy" class="size-6 rounded-[23%]" />}
+                              {w.data.title}
+                            </a>
+                          ) : (
+                            <span class={`${pill} px-3.5`}>{name}</span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </article>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  )}
 
   <section id="contact" class="mx-auto max-w-6xl px-5 sm:px-8 py-12 scroll-mt-20">
     <div class="glass glass-dark rounded-[2.25rem] text-snow px-6 sm:px-12 py-12 sm:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12">
