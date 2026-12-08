@@ -75,7 +75,6 @@ export const site = {
     {
       years: '2021 – Nov 2026',
       company: 'Axploit LLC',
-      href: 'https://axploit.io/',
       logo: '/experience/axploit.png',
       role: 'Full-Stack & Mobile Engineer',
       where: 'New York, US (remote)',
