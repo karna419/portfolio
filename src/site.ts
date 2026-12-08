@@ -78,8 +78,8 @@ export const site = {
       href: 'https://axploit.io/',
       logo: '/experience/axploit.png',
       role: 'Full-Stack & Mobile Engineer',
-      where: 'Remote',
-      text: "I built and shipped the company's own app, examinatr, and the apps it delivered for clients in Europe and the US, from design through App Store and Play Store release and production support.",
+      where: 'New York, US (remote)',
+      text: "At this US-based digital agency, I built and shipped its own product, examinatr, and the apps it delivered for clients in Europe and the US, from design through App Store and Play Store release and production support.",
       problems: [
         'Upgraded Expo from SDK 48 to 55, including React 19 and the New Architecture, without a rewrite.',
         'Wrote a native module in Swift and Kotlin that watermarks video on the phone before upload.',
