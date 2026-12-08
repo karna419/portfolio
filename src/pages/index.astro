@@ -78,10 +78,12 @@ const jsonLd = {
       }),
       knowsAbout: site.expertise,
       sameAs: site.links.map((l) => l.href),
-      makesOffer: site.services.map((s) => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: s.title, description: s.text, provider: { '@id': personId }, areaServed: 'Worldwide' },
-      })),
+      ...(site.services.length > 0 && {
+        makesOffer: site.services.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.title, description: s.text, provider: { '@id': personId }, areaServed: 'Worldwide' },
+        })),
+      }),
       workExample: work.map((w) => ({
         '@type': 'CreativeWork',
         name: w.data.title,

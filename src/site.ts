@@ -47,13 +47,7 @@ export const site = {
   showActivity: false,
   // What I do: shown as cards under the work list. With an odd number, the first one spans the
   // full width. Leave the list empty to hide the section.
-  services: [
-    { title: 'Internal software factories', text: 'A company\'s own setup for producing software: agents, conventions and pipelines in one place, so internal teams get the tools they need built quickly and to the same standard.' },
-    { title: 'Automating internal work', text: 'The repetitive jobs a team does by hand, such as reports, data entry and hand-offs, turned into tools and agents that run on their own.' },
-    { title: 'App revamps and overhauls', text: 'An ageing app reworked or rebuilt: a fresh design and current frameworks, with the same data and users carried across.' },
-    { title: 'Agent-ready codebases', text: 'Old code migrated into a shape AI agents can work in: clear structure, written-down conventions and checks that catch mistakes.' },
-    { title: 'From design to live, in one flow', text: 'Your design, testing, preview and release tools connected end to end, so every change is checked, previewed and shipped without anyone carrying it from one tool to the next.' },
-  ],
+  services: [] as { title: string; text: string }[],
   // About me: one string per paragraph.
   about: [
     "I've been building web and mobile apps for a living since February 2019: hybrid ones with Ionic and Cordova, React Native, native Android, and the web side in React and Next.js. I like to take a project from the first rough idea all the way to production, and to look after it as if it were my own. Right now I'm building an intelligence platform for general contractors at a company in New York.",
@@ -98,7 +92,6 @@ export const site = {
     {
       years: '2019 – 2020',
       company: 'Pheonix Solutions',
-      href: 'https://pheonixsolutions.com/',
       logo: '/experience/pheonix-solutions.png',
       role: 'Mobile App Developer',
       text: 'I built an Android app for supermarket store management, its Node.js services, and the admin tool the content team used daily.',
